@@ -1,0 +1,9 @@
+{
+  "name": "agentrouter-chatbot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple full-stack chatbot using AgentRouter and DeepSeek.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
