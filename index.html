@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgentRouter Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">AR</div>
+          <div>
+            <p class="eyebrow">AgentRouter</p>
+            <h1>DeepSeek Chat</h1>
+          </div>
+        </div>
+
+        <button id="newChatButton" class="secondary-button">New Chat</button>
+
+        <div class="info-card">
+          <p class="info-label">Model</p>
+          <p class="info-value">deepseek-v3.2</p>
+        </div>
+
+        <div class="info-card">
+          <p class="info-label">API Key</p>
+          <p id="apiStatus" class="info-value muted">Not saved</p>
+        </div>
+
+        <button id="openSettingsButton" class="settings-button" type="button">
+          Settings
+        </button>
+      </aside>
+
+      <main class="chat-panel">
+        <header class="chat-header">
+          <div>
+            <p class="eyebrow">Static GitHub App</p>
+            <h2>Ask anything</h2>
+          </div>
+          <span class="status-pill">Direct API mode</span>
+        </header>
+
+        <section id="messages" class="messages"></section>
+
+        <form id="chatForm" class="composer">
+          <textarea
+            id="messageInput"
+            rows="1"
+            placeholder="Type your message here..."
+          ></textarea>
+          <button id="sendButton" type="submit">Send</button>
+        </form>
+      </main>
+    </div>
+
+    <div id="settingsModal" class="modal hidden" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">Settings</p>
+            <h3>AgentRouter API</h3>
+          </div>
+          <button id="closeSettingsButton" class="icon-button" type="button">x</button>
+        </div>
+
+        <label class="field">
+          <span>Paste API key</span>
+          <input
+            id="apiKeyInput"
+            type="password"
+            placeholder="Paste API key"
+            autocomplete="off"
+          />
+        </label>
+
+        <div class="save-row">
+          <button id="saveSettingsButton" class="primary-button" type="button">
+            Save
+          </button>
+          <p class="helper-text">Saved in this browser only.</p>
+        </div>
+      </div>
+    </div>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <div class="message-role"></div>
+        <div class="message-body"></div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
